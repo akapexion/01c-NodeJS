@@ -5,4 +5,6 @@ const productRoute = express.Router();
 
 productRoute.get("/products", productController.allProducts);
 
+productRoute.post("/addproduct", productController.addProduct);
+
 export default productRoute;

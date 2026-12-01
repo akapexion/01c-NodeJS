@@ -5,7 +5,7 @@ const app = express();
 
 dbConfig();
 
-
+app.use(express.json());
 
 app.use(productRoute);
 
