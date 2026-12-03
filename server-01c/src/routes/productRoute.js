@@ -7,4 +7,6 @@ productRoute.get("/products", productController.allProducts);
 
 productRoute.post("/addproduct", productController.addProduct);
 
+productRoute.get("/products/:id", productController.productDetail);
+
 export default productRoute;
