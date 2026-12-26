@@ -1,13 +1,13 @@
 import axios from 'axios'
 
 const api = axios.create({
-    baseURL : import.meta.env.VITE_BASEURL
+    baseURL : import.meta.env.VITE_SERVER_BASEURL
 });
 
 api.interceptors.request.use(
   function (config) {
-    return config;
     console.log(`METHOD : ${config.method}`);
+    return config;
   },
   function (error) {
     return Promise.reject(error);
@@ -16,7 +16,7 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   function (response) {
-    return response;
+    return response.data;
   },
   function (error) {
     return Promise.reject(error);
