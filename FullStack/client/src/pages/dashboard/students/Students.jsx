@@ -13,21 +13,26 @@ import { Link } from 'react-router-dom'
 import { ArrowUpIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import api from "../../../services/api"
+import { useEffect, useState } from "react"
 
 
 export function Students() {
+  const [students, setStudents] = useState([]);
 
   const getStudents = async() => {
     try{
       const response = await api.get("/students");
-      console.log(response);
+      console.log(response.students);
+      setStudents(response.students);
     }
     catch(err){
       console.error(err);
     }
   }
 
-  getStudents();
+  useEffect(() => {
+      getStudents();
+  }, []);
 
   return (
     <div className="w-full space-y-4">
@@ -64,21 +69,21 @@ export function Students() {
               <TableHead>Student Name</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Class</TableHead>
-              <TableHead>Section</TableHead>
               <TableHead>Gender</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Action</TableHead>
             </TableRow>
           </TableHeader>
 
-          {/* <TableBody>
+          <TableBody>
             {students.map((student) => (
               <TableRow key={student.id}>
                 <TableCell className="font-medium">
-                  {student.id}
+                  {student._id}
                 </TableCell>
 
                 <TableCell className="font-medium">
-                  {student.name}
+                  {student.fullName}
                 </TableCell>
 
                 <TableCell>
@@ -86,11 +91,7 @@ export function Students() {
                 </TableCell>
 
                 <TableCell>
-                  {student.class}
-                </TableCell>
-
-                <TableCell>
-                  {student.section}
+                  {student.stdClass}
                 </TableCell>
 
                 <TableCell>
@@ -105,12 +106,17 @@ export function Students() {
                         : "bg-red-100 text-red-700"
                     }`}
                   >
-                    {student.status}
+                    {student.stdStatus}
                   </span>
+                </TableCell>
+
+                <TableCell>
+                    <Button variant="outline">Edit</Button>
+                    <Button variant="outline">Delete</Button>
                 </TableCell>
               </TableRow>
             ))}
-          </TableBody> */}
+          </TableBody>
 
           <TableFooter>
             <TableRow>
