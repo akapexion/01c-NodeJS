@@ -23,6 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import toast from "react-hot-toast"
 
 
 export function Students() {
@@ -57,9 +58,27 @@ export function Students() {
     console.log(editingID);
   }
 
+  const handleSave = async(id) => {
+      try{
+          const res = await api.put(`/editstudent/${id}`, {
+            name : editStdName, 
+            email : editStdEmail, 
+            stdClass : editStdClass, 
+            gender :editStdGender, 
+            status : editStdStatus
+          });
+          console.log(res.message);
+          setEditingID(null);
+          toast.success(res.message);
+      }
+      catch(err){
+        console.error(err);
+      }
+  }
+
   useEffect(() => {
       getStudents();
-  }, []);
+  }, [students]);
 
   return (
     <div className="w-full space-y-4">
@@ -216,7 +235,7 @@ export function Students() {
                     editingID == student._id ?
                  
                   <>
-                      <Button variant="outline">
+                      <Button variant="outline" onClick={() => handleSave(student._id)}>
                         <Check />
                       </Button>
                       <Button variant="outline" onClick={() => setEditingID(null)}>

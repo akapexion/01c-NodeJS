@@ -42,6 +42,24 @@ app.get("/students", async(req, res) => {
     }
 })
 
+app.put("/editstudent/:id", async(req, res) =>{
+    const { name, email, stdClass, gender, status } = req.body;
+    try{
+        await Student.updateOne({_id : req.params.id}, {$set : {
+            fullName : name,
+            email : email,
+            stdClass : stdClass,
+            gender : gender,
+            stdStatus : status
+        }});
+
+        res.send({message : "Student updated successfully"});
+    }
+    catch(err){
+        console.error(err);
+    }
+})
+
 app.listen(process.env.PORT || 5000, () => {
     console.log(`Server is serving on : ${process.env.PORT}`)
 });
